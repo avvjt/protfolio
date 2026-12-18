@@ -32,6 +32,7 @@
     "lenis": "^1.2.3",
     "lint-staged": "15.5.0",
     "logrocket": "9.0.2",
+    "lucide-react": "^1.94.0",
     "motion": "12.9.2",
     "next": "15.2.8",
     "next-mdx-remote": "^6.0.0",
