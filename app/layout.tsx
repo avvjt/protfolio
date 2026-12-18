@@ -1,4 +1,5 @@
 import Analytics from 'app/components/analytics/analytics';
+import IntroAnimation from 'app/components/IntroAnimation';
 import LenisProvider from 'app/components/providers/LenisProvider';
 import ThemeProvider from 'app/components/providers/ThemeProvider';
 import { Metadata } from 'next';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     default: 'Abhi',
   },
   description: 'I build things for WEB and APPS.',
-  metadataBase: new URL('https://dalelarroder.com'),
+  metadataBase: new URL('https://avvjt.me'),
 };
 
 interface RootLayoutProps {
@@ -44,13 +45,17 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="theme-color" content="#000000" />
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
+
       <body className="bg-white text-black antialiased dark:bg-black dark:text-white selection:bg-primary-500 selection:text-white">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           themes={['dark', 'light']}
         >
+          <IntroAnimation />
+
           <LenisProvider>{children}</LenisProvider>
+
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
       </body>
