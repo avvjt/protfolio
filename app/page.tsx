@@ -4,7 +4,7 @@ import { BackgroundGradientAnimation } from './components/background-gradient-an
 import { AtSignIcon } from './components/layouts/icons/at-sign-icon';
 import { GithubIcon } from './components/layouts/icons/github-icon';
 import { LinkedinIcon } from './components/layouts/icons/linkedin-icon';
-import { XIcon } from './components/layouts/icons/x-icon';
+import { InstagramIcon } from './components/layouts/icons/instagram-icon';
 import ThemeSwitch from './components/layouts/theme-switch/theme-switch';
 import { merryWeather } from './fonts';
 
@@ -64,12 +64,12 @@ export default function Home() {
                     <GithubIcon className="h-9 w-9" />
                   </Link>
                   <Link
-                    href="https://x.com/avvjet"
+                    href="https://instagram.com/avvjt"
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="twitter"
+                    aria-label="instagram"
                   >
-                    <XIcon className="h-9 w-9" />
+                    <InstagramIcon className="h-9 w-9" />
                   </Link>
                   <Link
                     href="mailto:avvjit@gmail.com"
@@ -83,6 +83,9 @@ export default function Home() {
               <div className="h-14 border-l border-gray-300" />
               <div className="flex flex-wrap space-x-3 space-y-1">
                 <Link href="/projects">/projects</Link>
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                  /resume
+                </a>
                 <Link href="/thoughts">/thoughts</Link>
                 <Link href="/uses">/uses</Link>
               </div>
