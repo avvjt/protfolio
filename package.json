@@ -1,5 +1,5 @@
 {
-  "name": "dalelarroder.com",
+  "name": "avvjt.me",
   "version": "2.0.0",
   "private": true,
   "scripts": {
@@ -34,7 +34,7 @@
     "logrocket": "9.0.2",
     "motion": "12.9.2",
     "next": "15.2.8",
-    "next-mdx-remote": "5.0.0",
+    "next-mdx-remote": "^6.0.0",
     "next-themes": "0.4.6",
     "postcss": "8.5.3",
     "prettier": "3.5.3",
