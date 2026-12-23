@@ -1,4 +1,4 @@
-# dalelarroder.com ⚡️
+# avvjt.me ⚡️
 
 - **Framework**: [Next.js](https://nextjs.org/)
 - **Deployment**: [Vercel](https://vercel.com)
@@ -13,7 +13,7 @@
 1. Clone this repo
 
 ```bash
-git clone git@github.com:dlarroder/dalelarroder.git
+git clone git@github.com:avvjt/protfolio.git
 ```
 
 2. Change directory
@@ -49,14 +49,4 @@ SPOTIFY_CLIENT_ID=<Your env>
 bun run dev
 ```
 
-## Previous Version
-
-This is the second version of my website.
-
-Prevoius v1 version:
-
-- https://v1.dalelarroder.com/
-
-## Licence
-
-[MIT](https://github.com/dlarroder/dalelarroder/blob/master/LICENSE) © [Abhi](https://www.dalelarroder.com)
+# Lets cook...
