@@ -69,7 +69,14 @@ export default function IntroAnimation() {
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={styles.intro} />
+      <div className={styles.intro}>
+        <p className={styles.introText}>
+          ╰┈➤ ALRIGHT BRO! LET&apos;S COOK{' '}
+          <span className={styles.dots}>
+            <i>•</i> <i>•</i> <i>•</i>
+          </span>
+        </p>
+      </div>
       <div className={styles.slider} />
       <div className={styles.slider2} />
     </div>
