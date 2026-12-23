@@ -57,4 +57,11 @@ export const projects: Project[] = [
     url: 'https://snakegame.dalelarroder.com/',
     role: 'Frontend Developer',
   },
+  {
+    title: 'Protfolio',
+    src: 'protfolio.png',
+    color: '#ecfccb',
+    url: 'https://avvjt.me/',
+    role: 'Frontend Developer',
+  },
 ];
