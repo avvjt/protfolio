@@ -59,7 +59,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Protfolio',
-    src: 'protfolio.png',
+    src: 'protfolio.gif',
     color: '#ecfccb',
     url: 'https://avvjt.me/',
     role: 'Frontend Developer',

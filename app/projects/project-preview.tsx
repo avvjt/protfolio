@@ -94,7 +94,9 @@ export default function ProjectPreview({ modal, projects }: ProjectModalProps) {
           }}
         >
           {projects.map((project, index) => {
-            const { src, color } = project;
+            const { src, color, title } = project;
+            const isGif = src.endsWith('.gif');
+
             return (
               <div
                 className="flex h-full w-full items-center justify-center"
@@ -106,11 +108,13 @@ export default function ProjectPreview({ modal, projects }: ProjectModalProps) {
                   src={`/static/images/project/${src}`}
                   width={300}
                   height={300}
-                  alt="image"
+                  alt={title || 'project preview'}
+                  unoptimized={isGif}
                 />
               </div>
             );
           })}
+
         </div>
       </motion.div>
       <motion.div
