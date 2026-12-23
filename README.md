@@ -19,7 +19,7 @@ git clone git@github.com:avvjt/protfolio.git
 2. Change directory
 
 ```sh
-cd dalelarroder
+cd protfolio
 ```
 
 3. Install dependencies
