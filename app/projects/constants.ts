@@ -100,4 +100,11 @@ export const projects: Project[] = [
     url: 'https://consulting.avvjt.me/',
     role: 'Fullstack Developer',
   },
+   {
+    title: 'She',
+    src: 'she.gif',
+    color: '#dbeafe',
+    url: 'http://she.avvjt.me/',
+    role: 'Fullstack Developer',
+  },
 ];
