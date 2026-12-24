@@ -47,7 +47,7 @@ export default function Projects() {
 
       // Find active project
       scrollFrame = requestAnimationFrame(() => {
-        const triggerY = window.innerHeight * 0.5;
+        const triggerY = window.innerHeight * 0.10;
 
         // Start with the first project
         let activeIndex = 0;
