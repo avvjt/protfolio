@@ -93,4 +93,11 @@ export const projects: Project[] = [
     url: 'https://seed.avvjt.me/',
     role: 'Backend Developer',
   },
+  {
+    title: 'Influidity Solution',
+    src: 'influidity.gif',
+    color: '#ddd6fe',
+    url: 'https://consulting.avvjt.me/',
+    role: 'Fullstack Developer',
+  },
 ];
