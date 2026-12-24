@@ -34,9 +34,9 @@ export default function Projects() {
     let idleTimer: ReturnType<typeof setTimeout>;
     let scrollFrame = 0;
 
-    const hidePreview = () => {
-      setModal((prev) => ({ ...prev, active: false }));
-    };
+    // const hidePreview = () => {
+    //   setModal((prev) => ({ ...prev, active: false }));
+    // };
 
     const handleScroll = () => {
       // Cancel pending idle timer
