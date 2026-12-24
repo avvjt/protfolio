@@ -9,6 +9,7 @@ import { Project, ProjectModal } from './types';
 interface ProjectModalProps {
   modal: ProjectModal;
   projects: Project[];
+  isMobile: boolean;
 }
 
 const scaleAnimation = {
@@ -27,60 +28,85 @@ const scaleAnimation = {
   },
 };
 
-export default function ProjectPreview({ modal, projects }: ProjectModalProps) {
+export default function ProjectPreview({
+  modal,
+  projects,
+  isMobile,
+}: ProjectModalProps) {
   const { active, index } = modal;
+
   const modalContainer = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const cursorLabel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window !== undefined) {
-      // Move Container
-      const xMoveContainer = gsap.quickTo(modalContainer.current, 'left', {
-        duration: 0.8,
-        ease: 'power3',
-      });
-      const yMoveContainer = gsap.quickTo(modalContainer.current, 'top', {
-        duration: 0.8,
-        ease: 'power3',
-      });
+    // Mobile preview stays centered instead of following a mouse
+    if (isMobile) return;
 
-      // Move cursor
-      const xMoveCursor = gsap.quickTo(cursor.current, 'left', {
-        duration: 0.5,
-        ease: 'power3',
-      });
-      const yMoveCursor = gsap.quickTo(cursor.current, 'top', {
-        duration: 0.5,
-        ease: 'power3',
-      });
+    const container = modalContainer.current;
+    const cursorElement = cursor.current;
+    const labelElement = cursorLabel.current;
 
-      // Move cursor label
-      const xMoveCursorLabel = gsap.quickTo(cursorLabel.current, 'left', {
-        duration: 0.45,
-        ease: 'power3',
-      });
-      const yMoveCursorLabel = gsap.quickTo(cursorLabel.current, 'top', {
-        duration: 0.45,
-        ease: 'power3',
-      });
+    if (!container || !cursorElement || !labelElement) return;
 
-      window.addEventListener('mousemove', (e) => {
-        const { pageX, pageY } = e;
-        xMoveContainer(pageX);
-        yMoveContainer(pageY);
-        xMoveCursor(pageX);
-        yMoveCursor(pageY);
-        xMoveCursorLabel(pageX);
-        yMoveCursorLabel(pageY);
-      });
-    }
-  }, []);
+    const xMoveContainer = gsap.quickTo(container, 'left', {
+      duration: 0.8,
+      ease: 'power3',
+    });
+
+    const yMoveContainer = gsap.quickTo(container, 'top', {
+      duration: 0.8,
+      ease: 'power3',
+    });
+
+    const xMoveCursor = gsap.quickTo(cursorElement, 'left', {
+      duration: 0.5,
+      ease: 'power3',
+    });
+
+    const yMoveCursor = gsap.quickTo(cursorElement, 'top', {
+      duration: 0.5,
+      ease: 'power3',
+    });
+
+    const xMoveCursorLabel = gsap.quickTo(labelElement, 'left', {
+      duration: 0.45,
+      ease: 'power3',
+    });
+
+    const yMoveCursorLabel = gsap.quickTo(labelElement, 'top', {
+      duration: 0.45,
+      ease: 'power3',
+    });
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const { pageX, pageY } = e;
+
+      xMoveContainer(pageX);
+      yMoveContainer(pageY);
+
+      xMoveCursor(pageX);
+      yMoveCursor(pageY);
+
+      xMoveCursorLabel(pageX);
+      yMoveCursorLabel(pageY);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, [isMobile]);
 
   return (
     <>
+      {/* Project image preview */}
       <motion.div
-        className="pointer-events-none absolute flex h-[350px] w-[400px] items-center justify-center overflow-hidden bg-white"
+        className={`pointer-events-none fixed z-30 flex items-center justify-center overflow-hidden bg-white ${isMobile
+            ? 'left-1/2 top-[30%] h-[200px] w-[min(78vw,350px)]'
+            : 'absolute h-[350px] w-[400px]'
+          }`}
         ref={modalContainer}
         variants={scaleAnimation}
         initial="initial"
@@ -104,7 +130,7 @@ export default function ProjectPreview({ modal, projects }: ProjectModalProps) {
                 key={`modal_${index}`}
               >
                 <Image
-                  className="h-auto"
+                  className="h-auto max-h-full max-w-full object-contain"
                   src={`/static/images/project/${src}`}
                   width={300}
                   height={300}
@@ -114,18 +140,23 @@ export default function ProjectPreview({ modal, projects }: ProjectModalProps) {
               </div>
             );
           })}
-
         </div>
       </motion.div>
+
+      {/* View circle */}
       <motion.div
-        className="font-base pointer-events-none absolute z-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary-500 font-light text-white"
+        className={`pointer-events-none fixed z-40 flex h-16 w-16 items-center justify-center rounded-full bg-primary-500 font-light text-white ${isMobile ? 'left-1/2 top-[30%]' : 'absolute'
+          }`}
         ref={cursor}
         variants={scaleAnimation}
         initial="initial"
         animate={active ? 'enter' : 'closed'}
-      ></motion.div>
+      />
+
+      {/* View label */}
       <motion.div
-        className="font-base pointer-events-none absolute z-10 flex h-16 w-16 items-center justify-center rounded-full bg-transparent font-light text-white"
+        className={`pointer-events-none fixed z-40 flex h-16 w-16 items-center justify-center bg-transparent font-light text-white ${isMobile ? 'left-1/2 top-[30%]' : 'absolute'
+          }`}
         ref={cursorLabel}
         variants={scaleAnimation}
         initial="initial"
