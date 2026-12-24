@@ -27,7 +27,12 @@ export default function Projects() {
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>('[data-project-index]'),
     );
+
     setModal({ active: true, index: 0 });
+
+    const initialTimer = setTimeout(() => {
+      setModal((prev) => ({ ...prev, active: false }));
+    }, 1800);
 
     if (!elements.length) return;
 
@@ -69,7 +74,7 @@ export default function Projects() {
 
         idleTimer = setTimeout(() => {
           setModal((prev) => ({ ...prev, active: false }));
-        }, 1200);
+        }, 800);
       });
     };
 
@@ -78,6 +83,7 @@ export default function Projects() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       clearTimeout(idleTimer);
+      clearTimeout(initialTimer);
       cancelAnimationFrame(scrollFrame);
     };
   }, [isMobile]);
