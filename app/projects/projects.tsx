@@ -69,7 +69,7 @@ export default function Projects() {
 
         idleTimer = setTimeout(() => {
           setModal((prev) => ({ ...prev, active: false }));
-        }, 1800);
+        }, 1200);
       });
     };
 
