@@ -86,4 +86,11 @@ export const projects: Project[] = [
     url: 'https://retailx.avvjt.me/',
     role: 'Frontend Developer',
   },
+  {
+    title: 'LeedSeeder',
+    src: 'seed.gif',
+    color: '#dbeafe',
+    url: 'https://seed.avvjt.me/',
+    role: 'Backend Developer',
+  },
 ];
