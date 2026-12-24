@@ -107,4 +107,11 @@ export const projects: Project[] = [
     url: 'http://she.avvjt.me/',
     role: 'Fullstack Developer',
   },
+  {
+    title: 'Sillage Collection',
+    src: 'sillage.gif',
+    color: '#ffedd5',
+    url: 'https://sillage.avvjt.me/',
+    role: 'Frontend Developer',
+  },
 ];
