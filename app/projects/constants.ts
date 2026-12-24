@@ -72,4 +72,11 @@ export const projects: Project[] = [
     url: 'https://avvjt.me/',
     role: 'Frontend Developer',
   },
+  {
+    title: 'Cryptomintx',
+    src: 'crypto.gif',
+    color: '#ffedd5',
+    url: 'https://crypto.avvjt.me/',
+    role: 'Frontend Developer',
+  },
 ];
