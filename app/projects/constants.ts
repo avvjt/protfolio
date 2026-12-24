@@ -114,4 +114,11 @@ export const projects: Project[] = [
     url: 'https://sillage.avvjt.me/',
     role: 'Frontend Developer',
   },
+  {
+    title: 'Dispo Concept',
+    src: 'dispo.gif',
+    color: '#ddd6fe',
+    url: 'https://dispo.avvjt.me/',
+    role: 'Frontend Developer',
+  },
 ];
