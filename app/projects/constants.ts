@@ -58,7 +58,15 @@ export const projects: Project[] = [
     role: 'Frontend Developer',
   },
   {
+    title: 'Leadxdeal',
+    src: 'leadxdeal.gif',
+    color: '#ecfccb',
+    url: 'https://leadxdeal.avvjt.me/',
+    role: 'Frontend Developer',
+  },
+  {
     title: 'Protfolio',
+     //Need to reCreate the gif after adding all the projects
     src: 'protfolio.gif',
     color: '#ecfccb',
     url: 'https://avvjt.me/',
