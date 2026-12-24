@@ -81,7 +81,7 @@ export const projects: Project[] = [
   },
   {
     title: 'RetailX',
-    src: 'retailX.gif',
+    src: 'retailx.gif',
     color: '#ddd6fe',
     url: 'https://retailx.avvjt.me/',
     role: 'Frontend Developer',
